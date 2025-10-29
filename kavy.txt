@@ -1,0 +1,78 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class ATM {
+private:
+    double balance;
+    string pin;
+
+public:
+    ATM(string userPIN, double initialBalance = 0.0) {
+        pin = userPIN;
+        balance = initialBalance;
+    }
+
+    bool verifyPIN(string enteredPIN) {
+        return enteredPIN == pin;
+    }
+
+    void showMenu() {
+        cout << "\n========== ATM MENU ==========\n";
+        cout << "1. Check Balance\n";
+        cout << "2. Deposit Money\n";
+        cout << "3. Withdraw Money\n";
+        cout << "4. Change PIN\n";
+        cout << "5. Exit\n";
+        cout << "==============================\n";
+    }
+
+    void checkBalance() {
+        cout << "\nYour current balance: ₹" << balance << endl;
+    }
+
+    void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            cout << "₹" << amount << " deposited successfully.\n";
+        } else {
+            cout << "Invalid amount.\n";
+        }
+    }
+
+    void withdraw(double amount) {
+        if (amount <= 0) {
+            cout << "Invalid amount.\n";
+        } else if (amount > balance) {
+            cout << "Insufficient balance!\n";
+        } else {
+            balance -= amount;
+            cout << "₹" << amount << " withdrawn successfully.\n";
+        }
+    }
+
+    void changePIN() {
+        string oldPIN, newPIN;
+        cout << "Enter old PIN: ";
+        cin >> oldPIN;
+        if (verifyPIN(oldPIN)) {
+            cout << "Enter new PIN: ";
+            cin >> newPIN;
+            pin = newPIN;
+            cout << "PIN changed successfully!\n";
+        } else {
+            cout << "Incorrect old PIN.\n";
+        }
+    }
+};
+
+int main() {
+    string userPIN;
+    cout << "Set your initial 4-digit PIN: ";
+    cin >> userPIN;
+
+    ATM userATM(userPIN, 1000.0);  // starting with ₹1000 balance
+
+    string enteredPIN;
+    cout << "\nEn
+
